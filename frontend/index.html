@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Beleza — Manicure, Pedicure e Estética</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="container topo-in">
+    <div>
+      <h1>💅 Espaço Beleza</h1>
+      <p class="sub">Manicure • Pedicure • Estética — cuidado que cabe na sua rotina</p>
+    </div>
+    <div class="login-box" id="loginBox">
+      <span id="usuarioLogado">Visitante — faça login ou cadastre-se</span>
+      <button class="btn btn-light" onclick="mostrarAuth()">Entrar / Cadastrar</button>
+      <button class="btn btn-light hidden" id="btnSair" onclick="sair()">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="lembrete" class="lembrete hidden"></div>
+
+  <section class="cards-resumo" id="resumo">
+    <div class="card"><span class="num" id="rHoje">–</span><span>agendamentos hoje</span></div>
+    <div class="card"><span class="num" id="rTotal">–</span><span>agendamentos ativos</span></div>
+    <div class="card"><span class="num" id="rClientes">–</span><span>clientes cadastradas</span></div>
+    <div class="card destaque"><span class="num" id="rReceita">–</span><span>receita estimada (com descontos)</span></div>
+    <div class="card"><span class="num" id="rAvaliacao">–</span><span>avaliação média ⭐</span></div>
+  </section>
+
+  <section>
+    <h2>✨ Serviços em destaque</h2>
+    <p class="muted">Preços de demonstração (valores fictícios, apenas para exemplo).</p>
+    <div class="grid" id="destaques"></div>
+  </section>
+
+  <section>
+    <h2>🌸 Galeria</h2>
+    <div class="galeria">
+      <div class="foto f1"><span>💅<br>Manicure</span></div>
+      <div class="foto f2"><span>🦶<br>Pedicure</span></div>
+      <div class="foto f3"><span>✨<br>Esmaltação em gel</span></div>
+      <div class="foto f4"><span>🌿<br>Limpeza de pele</span></div>
+      <div class="foto f5"><span>🤎<br>Design de sobrancelha</span></div>
+      <div class="foto f6"><span>💆<br>Estética facial</span></div>
+    </div>
+    <p class="muted">Imagens ilustrativas em CSS — troque por fotos reais do salão quando publicar.</p>
+  </section>
+
+  <section class="duas-col">
+    <div>
+      <h2>📅 Agendar horário</h2>
+      <form id="formAgendamento" class="form">
+        <label>Serviço
+          <select id="agServico" required></select>
+        </label>
+        <label>Seu nome <input id="agNome" required placeholder="Ex.: Ana Silva"></label>
+        <label>Telefone <input id="agTelefone" placeholder="(48) 99999-9999"></label>
+        <label>Data <input type="date" id="agData" required></label>
+        <label>Hora <input type="time" id="agHora" required></label>
+        <label>Cupom de desconto (opcional) <input id="agCupom" placeholder="Ex.: BEMVINDA10"></label>
+        <button class="btn btn-primary" type="submit">Confirmar agendamento</button>
+        <p id="msgAgendamento" class="msg"></p>
+      </form>
+
+      <h2>🎟️ Cupons</h2>
+      <form id="formCupom" class="form">
+        <label>Código <input id="cupomCodigo" required placeholder="Ex.: PROMO15"></label>
+        <label>Desconto (%) <input type="number" id="cupomPct" min="1" max="100" required value="10"></label>
+        <label>Validade <input type="date" id="cupomValidade" value="2027-12-31" required></label>
+        <button class="btn" type="submit">Criar cupom</button>
+      </form>
+      <ul id="listaCupons" class="lista"></ul>
+    </div>
+
+    <div>
+      <h2>🗓️ Próximos agendamentos</h2>
+      <ul id="listaAgendamentos" class="lista"></ul>
+
+      <h2>⭐ Avalie seu atendimento</h2>
+      <form id="formAvaliacao" class="form">
+        <label>Seu nome <input id="avNome" required></label>
+        <label>Nota
+          <select id="avNota"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        </label>
+        <label>Comentário <input id="avComentario" placeholder="Como foi o atendimento?"></label>
+        <button class="btn" type="submit">Enviar avaliação</button>
+      </form>
+      <div id="listaAvaliacoes"></div>
+
+      <h2>🎁 Fidelidade</h2>
+      <p class="muted">A cada 5 atendimentos, o próximo tem <strong>20% de desconto</strong>.</p>
+      <ul id="listaFidelidade" class="lista"></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>💇 Serviços — catálogo completo</h2>
+    <div class="grid" id="listaServicos"></div>
+    <h3>Adicionar serviço</h3>
+    <form id="formServico" class="form inline">
+      <input id="svNome" required placeholder="Nome do serviço">
+      <input id="svPreco" type="number" step="0.01" min="0" required placeholder="Preço (R$)">
+      <input id="svDuracao" type="number" min="5" value="60" placeholder="Duração (min)">
+      <input id="svCategoria" placeholder="Categoria (Unhas / Estética)">
+      <button class="btn" type="submit">Adicionar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>👩 Clientes</h2>
+    <ul id="listaClientes" class="lista"></ul>
+  </section>
+
+  <section id="auth" class="hidden">
+    <h2>🔐 Entrar / Cadastrar</h2>
+    <p class="muted">Demonstração: a senha é guardada só como hash (PBKDF2), nunca em texto claro. Não use dados reais.</p>
+    <div class="duas-col">
+      <form id="formCadastro" class="form">
+        <h3>Cadastrar</h3>
+        <label>Nome <input id="cdNome" required></label>
+        <label>Telefone <input id="cdTelefone" placeholder="(48) 99999-9999"></label>
+        <label>E-mail (opcional) <input type="email" id="cdEmail"></label>
+        <label>Senha <input type="password" id="cdSenha" required minlength="4"></label>
+        <button class="btn btn-primary" type="submit">Criar conta</button>
+        <p id="msgCadastro" class="msg"></p>
+      </form>
+      <form id="formLogin" class="form">
+        <h3>Entrar</h3>
+        <label>E-mail ou telefone <input id="lgLogin" required></label>
+        <label>Senha <input type="password" id="lgSenha" required></label>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+        <p id="msgLogin" class="msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>Espaço Beleza — site de demonstração. Nome, serviços e preços são fictícios/placeholder. Feito com Python (stdlib) + SQLite + HTML/CSS/JS.</p>
+  </footer>
+</main>
+<script src="script-api.js"></script>
+</body>
+</html>
